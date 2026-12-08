@@ -1,0 +1,637 @@
+/* =========================================================
+   Shared styles for pages visible after login
+   (navbar, notifications, applications, saved jobs, apply form)
+   ========================================================= */
+
+/* ---------- NAVBAR ---------- */
+
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 32px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e6eee8;
+  backdrop-filter: blur(10px);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.portal-logo {
+  color: #123d2b;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portal-logo span {
+  color: #168653;
+}
+
+.portal-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.portal-nav-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #3f5a4d;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portal-nav-links a:hover {
+  background: #eaf7ed;
+}
+
+.portal-nav-links a.active {
+  background: #168653;
+  color: #ffffff;
+}
+
+.portal-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.portal-logout {
+  padding: 9px 18px;
+  border: 1px solid #168653;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #168653;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.portal-logout:hover {
+  background: #168653;
+  color: #ffffff;
+}
+
+/* ---------- NOTIFICATION BELL ---------- */
+
+.bell-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eaf7ed;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.bell-link:hover {
+  background: #d3f0dc;
+}
+
+.bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: center;
+}
+
+/* ---------- PAGE LAYOUT ---------- */
+
+.portal-page {
+  min-height: 100vh;
+  background: #f5faf7;
+  color: #183b31;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.portal-page * {
+  box-sizing: border-box;
+}
+
+.portal-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 22px 70px;
+}
+
+.portal-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.portal-heading span {
+  color: #15976b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.portal-heading h1 {
+  margin: 6px 0 4px;
+  color: #123d2b;
+  font-size: 32px;
+}
+
+.portal-heading p {
+  margin: 0;
+  color: #667b71;
+}
+
+.portal-button {
+  display: inline-block;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #168653;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.portal-button:hover {
+  background: #126f45;
+}
+
+.portal-button.outline {
+  border: 1px solid #168653;
+  background: #ffffff;
+  color: #168653;
+}
+
+.portal-button.outline:hover {
+  background: #eaf7ed;
+}
+
+.portal-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.portal-empty,
+.portal-loading {
+  padding: 50px 24px;
+  border: 1px dashed #bcd9c6;
+  border-radius: 18px;
+  background: #ffffff;
+  text-align: center;
+  color: #667b71;
+}
+
+.portal-empty h3 {
+  margin: 8px 0;
+  color: #123d2b;
+}
+
+.portal-empty .big-icon {
+  font-size: 42px;
+}
+
+.portal-error {
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #fdecec;
+  color: #a42a2f;
+  font-weight: 600;
+}
+
+/* ---------- NOTIFICATIONS ---------- */
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid #e1ece4;
+  border-radius: 16px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.notification-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(18, 61, 43, 0.08);
+}
+
+.notification-item.unread {
+  border-color: #8de0a8;
+  background: #f1fbf4;
+}
+
+.notification-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eaf7ed;
+  font-size: 22px;
+}
+
+.notification-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-body strong {
+  display: block;
+  color: #123d2b;
+  font-size: 16px;
+}
+
+.notification-body p {
+  margin: 4px 0 6px;
+  color: #55695f;
+  font-size: 14px;
+}
+
+.notification-body small {
+  color: #7b8980;
+}
+
+.new-pill {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ---------- APPLICATIONS / SAVED JOB CARDS ---------- */
+
+.portal-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.portal-job-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 20px 22px;
+  border: 1px solid #e1ece4;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.portal-job-card h3 {
+  margin: 0 0 4px;
+  color: #123d2b;
+  font-size: 18px;
+}
+
+.portal-job-card p {
+  margin: 0 0 6px;
+  color: #667b71;
+  font-size: 14px;
+}
+
+.portal-job-card small {
+  color: #7b8980;
+}
+
+.portal-job-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.status-badge.pending {
+  background: #fff4e0;
+  color: #b26b00;
+}
+
+.status-badge.accepted {
+  background: #dff6e8;
+  color: #16834e;
+}
+
+.status-badge.rejected {
+  background: #fdecec;
+  color: #a42a2f;
+}
+
+/* ---------- "NEW" BADGE + SAVE BUTTON (job cards) ---------- */
+
+.job-new-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  vertical-align: middle;
+}
+
+.save-button {
+  padding: 9px 14px;
+  border: 1px solid #cfe3d6;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #3f5a4d;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-button:hover {
+  background: #eaf7ed;
+}
+
+.save-button.saved {
+  border-color: #f2a65a;
+  background: #fff4e0;
+  color: #b26b00;
+}
+
+/* ---------- APPLY FORM (job details) ---------- */
+
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+  text-align: left;
+}
+
+.apply-form label {
+  color: #3f5a4d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.apply-form select,
+.apply-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  margin-top: 5px;
+  border: 1px solid #cfe3d6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #183b31;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.apply-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.apply-message {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.apply-message.success {
+  background: #dff6e8;
+  color: #16834e;
+}
+
+.apply-message.error {
+  background: #fdecec;
+  color: #a42a2f;
+}
+
+.applied-box {
+  padding: 14px;
+  border-radius: 12px;
+  background: #dff6e8;
+  color: #16834e;
+  font-weight: 800;
+  text-align: center;
+}
+
+.apply-save-row {
+  margin-top: 10px;
+}
+
+.apply-save-row .save-button {
+  width: 100%;
+}
+
+/* ---------- LOCKED PANEL (home page before login) ---------- */
+
+.locked-panel {
+  max-width: 760px;
+  margin: 10px auto 0;
+  padding: 46px 28px;
+  border: 1px dashed #8de0a8;
+  border-radius: 24px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.locked-panel .lock-icon {
+  font-size: 46px;
+}
+
+.locked-panel h3 {
+  margin: 10px 0 8px;
+  color: #123d2b;
+  font-size: 26px;
+}
+
+.locked-panel p {
+  margin: 0 auto 22px;
+  max-width: 520px;
+  color: #667b71;
+}
+
+.locked-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- LOGIN PAGE NOTICE ---------- */
+
+.login-notice {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fff4e0;
+  color: #8a5300;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- HOME NAVBAR EXTRAS ---------- */
+
+.nav-buttons .bell-link {
+  margin-right: 4px;
+}
+
+.nav-buttons button.login-btn {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ---------- DASHBOARD SUMMARY ---------- */
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+
+.quick-card {
+  display: block;
+  padding: 20px;
+  border: 1px solid #e1ece4;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #123d2b;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quick-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(18, 61, 43, 0.1);
+}
+
+.quick-card span {
+  font-size: 28px;
+}
+
+.quick-card strong {
+  display: block;
+  margin: 8px 0 2px;
+  font-size: 26px;
+}
+
+.quick-card small {
+  color: #667b71;
+  font-weight: 600;
+}
+
+.latest-jobs {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.latest-jobs h3 {
+  margin: 0 0 10px;
+}
+
+.latest-jobs a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: #f1f7f1;
+  color: #123d2b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.latest-jobs a small {
+  color: #667b71;
+  font-weight: 500;
+}
+
+@media (max-width: 820px) {
+  .portal-nav {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .portal-nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .portal-nav-links a {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- BUTTON FIXES (buttons that reuse link styles) ---------- */
+
+button.apply-now-button {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.apply-now-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.nav-buttons button.register-btn {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.job-card-actions {
+  flex-wrap: wrap;
+}
+
+.job-card-actions .save-button {
+  min-height: 44px;
+}

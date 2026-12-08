@@ -1,0 +1,381 @@
+
+.job-details-page {
+  min-height: 100vh;
+  padding: 45px 20px 85px;
+  background: #f4faf6;
+  color: #1b4033;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.job-details-page * {
+  box-sizing: border-box;
+}
+
+.details-container {
+  max-width: 1180px;
+  margin: auto;
+}
+
+.back-jobs {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #13865e;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.back-jobs:hover {
+  color: #075d40;
+}
+
+.details-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 35px;
+  border: 1px solid #e4eee7;
+  border-radius: 23px;
+  background: linear-gradient(120deg, #e2f7e9, #ffffff);
+  box-shadow: 0 12px 35px rgba(30, 85, 60, .07);
+}
+
+.details-company-avatar {
+  display: grid;
+  flex-shrink: 0;
+  width: 85px;
+  height: 85px;
+  place-items: center;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #15976b, #55c98e);
+  color: white;
+  font-size: 38px;
+  font-weight: 850;
+}
+
+.details-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.details-job-type {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 25px;
+  background: #d6f1e1;
+  color: #12845b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.details-title-area h1 {
+  margin: 12px 0 5px;
+  color: #173c30;
+  font-size: clamp(25px, 4vw, 38px);
+}
+
+.details-title-area h3 {
+  margin: 0 0 10px;
+  color: #15976b;
+  font-size: 17px;
+}
+
+.details-title-area p {
+  color: #71847a;
+  font-size: 13px;
+}
+
+.details-salary-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 19px;
+  border-radius: 15px;
+  background: white;
+}
+
+.details-salary-box span {
+  color: #829188;
+  font-size: 12px;
+}
+
+.details-salary-box strong {
+  color: #12845b;
+  font-size: 17px;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.details-main-content {
+  display: grid;
+  gap: 20px;
+}
+
+.details-content-card,
+.apply-card {
+  padding: 28px;
+  border: 1px solid #e5eee8;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 8px 25px rgba(30, 85, 60, .045);
+}
+
+.details-content-card h2 {
+  margin: 0 0 18px;
+  color: #1d4235;
+  font-size: 21px;
+}
+
+.details-content-card > p {
+  color: #71847a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.requirement-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.requirement-list > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f3f9f5;
+}
+
+.requirement-list > div > span {
+  font-size: 23px;
+}
+
+.requirement-list small,
+.requirement-list strong {
+  display: block;
+}
+
+.requirement-list small {
+  margin-bottom: 5px;
+  color: #89978e;
+  font-size: 11px;
+}
+
+.requirement-list strong {
+  color: #315546;
+  font-size: 13px;
+}
+
+.details-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.details-skill-list span {
+  padding: 10px 15px;
+  border-radius: 9px;
+  background: #e8f7ee;
+  color: #12845b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.details-address {
+  margin-bottom: 17px;
+}
+
+.job-map {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 14px;
+}
+
+.open-map-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #12845b;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.details-sidebar {
+  position: sticky;
+  top: 25px;
+}
+
+.apply-card-label {
+  color: #15976b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.apply-card h2 {
+  margin: 12px 0;
+  color: #1d4235;
+  font-size: 23px;
+}
+
+.apply-card > p {
+  color: #7b8b82;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.apply-now-button {
+  display: block;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #15976b;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.apply-now-button:hover {
+  transform: translateY(-3px);
+  background: #087b53;
+}
+
+.apply-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: #e8eee9;
+}
+
+.apply-card h3 {
+  margin-bottom: 18px;
+  color: #25493b;
+}
+
+.summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2ee;
+}
+
+.summary-row span {
+  color: #8a988f;
+  font-size: 11px;
+}
+
+.summary-row strong {
+  color: #315546;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.contact-employer-button {
+  display: block;
+  margin-top: 17px;
+  padding: 13px;
+  border: 1px solid #15976b;
+  border-radius: 11px;
+  color: #15976b;
+  font-size: 13px;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contact-employer-button:hover {
+  background: #eaf8f0;
+}
+
+.details-message {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 50px 20px;
+  border-radius: 20px;
+  background: white;
+  text-align: center;
+}
+
+.details-message p {
+  color: #7b8b82;
+}
+
+.details-back-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  background: #15976b;
+  color: white;
+  text-decoration: none;
+}
+
+.details-spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 20px;
+  border: 4px solid #dcefe3;
+  border-top-color: #15976b;
+  border-radius: 50%;
+  animation: detailsSpin .8s linear infinite;
+}
+
+@keyframes detailsSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 850px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .details-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .job-details-page {
+    padding: 25px 13px 60px;
+  }
+
+  .details-hero-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 22px;
+  }
+
+  .details-company-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 27px;
+  }
+
+  .details-salary-box {
+    width: 100%;
+  }
+
+  .details-content-card,
+  .apply-card {
+    padding: 21px;
+  }
+
+  .requirement-list {
+    grid-template-columns: 1fr;
+  }
+
+  .job-map {
+    height: 230px;
+  }
+}

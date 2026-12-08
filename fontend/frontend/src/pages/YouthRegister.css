@@ -1,0 +1,412 @@
+
+.youth-register-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #19392b;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 5% 10%, #c9f7d8 0, transparent 35%),
+    radial-gradient(ellipse at 95% 85%, #d8e5ff 0, transparent 35%),
+    linear-gradient(135deg, #f7fff9, #f3f6ff);
+}
+
+.youth-register-page *,
+.youth-register-page *::before,
+.youth-register-page *::after {
+  box-sizing: border-box;
+}
+
+.youth-register-page a {
+  text-decoration: none;
+}
+
+.yr-navbar {
+  min-height: 76px;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid #e2eee5;
+  backdrop-filter: blur(12px);
+}
+
+.yr-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #147546;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.yr-brand-icon {
+  font-size: 28px;
+}
+
+.yr-home-link {
+  color: #167b49;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.yr-home-link:hover {
+  color: #20ad68;
+}
+
+.yr-container {
+  width: min(1120px, 90%);
+  margin: 48px auto;
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.yr-welcome {
+  animation: yrSlideLeft 0.7s ease both;
+}
+
+.yr-badge {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #c9efd5;
+  border-radius: 30px;
+  background: #e3f9e9;
+  color: #167547;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.yr-welcome h1 {
+  margin: 25px 0 18px;
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+}
+
+.yr-welcome h1 span {
+  color: #179557;
+}
+
+.yr-description {
+  max-width: 450px;
+  color: #64776b;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.yr-features {
+  display: grid;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.yr-feature {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border: 1px solid #e3eee6;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.yr-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(30, 91, 51, 0.1);
+}
+
+.yr-feature-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e3f8e9;
+  font-size: 24px;
+}
+
+.yr-feature h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.yr-feature p {
+  margin: 0;
+  color: #718176;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.yr-card {
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 22px 65px rgba(31, 80, 48, 0.12);
+  animation: yrSlideRight 0.7s ease both;
+}
+
+.yr-card-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.yr-main-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #dcfce7, #e3edff);
+  font-size: 29px;
+}
+
+.yr-card-heading h2 {
+  margin: 0 0 10px;
+  font-size: 27px;
+}
+
+.yr-card-heading p {
+  margin: 0;
+  color: #77857a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.yr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.yr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yr-field label {
+  color: #30483a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.yr-field input,
+.yr-field select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dce7df;
+  border-radius: 11px;
+  outline: none;
+  background: #fbfdfb;
+  color: #263c2e;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.yr-field input::placeholder {
+  color: #9aa79d;
+}
+
+.yr-field input:focus,
+.yr-field select:focus {
+  border-color: #21a564;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(33, 165, 100, 0.12);
+}
+
+.yr-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 51px;
+  margin-top: 5px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #16834e, #25b86e);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.yr-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(22, 131, 78, 0.25);
+}
+
+.yr-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.yr-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.yr-message {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #b42336;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.yr-message.yr-success {
+  border-color: #bbebc9;
+  background: #edfff2;
+  color: #176b3b;
+}
+
+.yr-login-text {
+  margin: 24px 0 0;
+  color: #6c7b70;
+  font-size: 13px;
+  text-align: center;
+}
+
+.yr-login-text a,
+.yr-back-home {
+  color: #16834e;
+  font-weight: 700;
+}
+
+.yr-login-text a:hover,
+.yr-back-home:hover {
+  text-decoration: underline;
+}
+
+.yr-back-home {
+  display: block;
+  margin-top: 17px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.yr-footer {
+  padding: 22px 15px;
+  color: #758378;
+  font-size: 13px;
+  text-align: center;
+}
+
+@keyframes yrSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes yrSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .yr-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin: 35px auto;
+  }
+
+  .yr-welcome {
+    text-align: center;
+  }
+
+  .yr-description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .yr-features {
+    max-width: 520px;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: left;
+  }
+
+  .yr-card {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .yr-navbar {
+    min-height: 65px;
+    padding: 14px 5%;
+  }
+
+  .yr-brand {
+    font-size: 19px;
+  }
+
+  .yr-container {
+    width: 92%;
+    margin: 25px auto;
+    gap: 28px;
+  }
+
+  .yr-welcome h1 {
+    font-size: 38px;
+  }
+
+  .yr-description {
+    font-size: 14px;
+  }
+
+  .yr-card {
+    padding: 23px 18px;
+    border-radius: 19px;
+  }
+
+  .yr-card-heading h2 {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youth-register-page *,
+  .youth-register-page *::before,
+  .youth-register-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
