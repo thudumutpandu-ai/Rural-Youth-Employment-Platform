@@ -13,9 +13,11 @@ const app = express();
 // CORS CONFIGURATION
 // ================================
 
+
 const allowedOrigins = [
   "http://localhost:3002",
-  "http://localhost:3000"
+  "http://localhost:3000",
+  "https://rural-youth-employment-platform.onrender.com"
 ];
 
 app.use(cors({
