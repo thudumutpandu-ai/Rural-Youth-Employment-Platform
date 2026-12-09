@@ -1,8 +1,9 @@
+
 import axios from "axios";
 import { getToken, logout } from "../utils/auth";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   headers: {
     "Content-Type": "application/json"
   }
@@ -19,7 +20,7 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
-// Token expired / invalid -> log out (protected pages send the user to login)
+// Token expired / invalid -> log out
 API.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -40,7 +41,6 @@ export const registerYouth = async (formData) => {
     ...formData,
     role: "youth"
   });
-
   return response.data;
 };
 
@@ -62,16 +62,13 @@ export const updateYouthProfile = async (profileData) => {
   return response.data;
 };
 
-// Get All Jobs with Search Filters (login required)
+// Get All Jobs
 export const getJobs = async (filters = {}) => {
-  const response = await API.get("/jobs", {
-    params: filters
-  });
-
+  const response = await API.get("/jobs", { params: filters });
   return response.data;
 };
 
-// Get Single Job Details (login required)
+// Get Single Job Details
 export const getJobById = async (id) => {
   const response = await API.get(`/jobs/${id}`);
   return response.data;
@@ -100,7 +97,7 @@ export const toggleSavedJob = async (jobId) => {
   return response.data;
 };
 
-// Notifications (new jobs + application updates)
+// Notifications
 export const getNotifications = async () => {
   const response = await API.get("/notifications");
   return response.data;
@@ -111,5 +108,4 @@ export const markNotificationsRead = async () => {
   return response.data;
 };
 
-// Default API Export
 export default API;
