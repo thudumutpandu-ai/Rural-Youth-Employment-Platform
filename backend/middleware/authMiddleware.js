@@ -2,16 +2,28 @@ const jwt = require("jsonwebtoken");
 
 const protect = (req, res, next) => {
   try {
-    const authHeader = req.headers.authorization;
+    const authHeader = req.get("authorization");
 
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    if (!authHeader) {
       return res.status(401).json({
         success: false,
         message: "Authentication required"
       });
     }
 
-    const token = authHeader.split(" ")[1];
+    const [scheme, token, ...extra] = authHeader.trim().split(/\s+/);
+
+    if (
+      !scheme ||
+      scheme.toLowerCase() !== "bearer" ||
+      !token ||
+      extra.length > 0
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication required"
+      });
+    }
 
     const decoded = jwt.verify(
       token,

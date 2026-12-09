@@ -2,7 +2,22 @@ import { useEffect, useState } from "react";
 
 const TOKEN_KEY = "token";
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY);
+export const getToken = () => {
+  let token = localStorage.getItem(TOKEN_KEY);
+
+  if (!token) {
+    return null;
+  }
+
+  token = token.trim().replace(/^Bearer\s+/i, "");
+
+  if (!token || token === "null" || token === "undefined") {
+    localStorage.removeItem(TOKEN_KEY);
+    return null;
+  }
+
+  return token;
+};
 
 export const isLoggedIn = () => Boolean(getToken());
 

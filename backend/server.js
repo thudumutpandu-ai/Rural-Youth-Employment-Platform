@@ -5,6 +5,18 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
+const requiredEnvironmentVariables = ["MONGODB_URI", "JWT_SECRET"];
+const missingEnvironmentVariables = requiredEnvironmentVariables.filter(
+  (name) => !process.env[name]
+);
+
+if (missingEnvironmentVariables.length > 0) {
+  console.error(
+    `Missing required environment variable(s): ${missingEnvironmentVariables.join(", ")}`
+  );
+  process.exit(1);
+}
+
 const connectDB = require("./config/db");
 
 const app = express();
